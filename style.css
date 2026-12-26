@@ -33,7 +33,7 @@ header{
   background:#170f10f5;backdrop-filter:blur(10px);
 }
 .brand{gap:10px;font-size:clamp(18px,1.5vw,24px);letter-spacing:.07em;white-space:nowrap}
-nav{gap:clamp(24px,3vw,62px);font-size:15px;letter-spacing:.08em}
+nav{gap:clamp(16px,2.2vw,52px);font-size:15px;letter-spacing:.08em}
 nav a:last-child{border:1px solid #ecc384aa;padding:6px 20px;color:var(--gold);gap:10px;background:#45290950}
 nav a:last-child:hover{background:#54361f}
 #toggle{display:none}
@@ -47,10 +47,11 @@ nav a:last-child:hover{background:#54361f}
 .scenes,.scenes picture,.scenes img,.scenes:after{position:absolute;inset:0;width:100%;height:100%}
 .scenes{z-index:-1;overflow:hidden;container-type:size;top:var(--bar);height:auto}
 .scenes picture{
-  opacity:0;transition:opacity .8s;left:auto;max-width:172cqh;
+  opacity:0;left:auto;max-width:172cqh;
   mask-image:linear-gradient(90deg,transparent,#000 20%);
 }
 .scenes img{object-fit:cover;object-position:85% 38%}
+.scenes picture[aria-hidden]{display:none}
 .scenes picture.current{opacity:1}
 .scenes picture:last-child{
   width:64%;mask-image:linear-gradient(90deg,transparent,#000 23%),linear-gradient(0deg,transparent,#000 18% 82%,transparent);
@@ -126,7 +127,28 @@ h2{font:clamp(28px,2.8vw,48px)/1.45 var(--serif);letter-spacing:.05em;margin:16p
 .wrap p,.preview{color:#e4dbe0;font-size:16px;margin:1em 0}
 #about{text-align:center}
 #about p{font:clamp(16px,1.25vw,20px)/2.1 var(--serif)}
-#about img{border-block:3px double var(--gold);margin:58px 0 0;padding-block:6px}
+#about{padding-bottom:0}
+#people{position:relative;padding-bottom:0}
+.names{display:flex;gap:22px;border-bottom:1px solid var(--line);width:fit-content}
+.names button{min-height:48px;font-size:15px;border-bottom:2px solid transparent}
+.names [aria-pressed=true]{color:var(--gold);border-color:currentColor}
+.portraits figure{display:flex;align-items:end;gap:7%}
+.portraits img{width:45%;margin-top:-160px}
+.portraits figcaption{max-width:26em;padding-bottom:4%;min-height:290px}
+.portraits small{color:var(--gold);letter-spacing:.15em}
+.portraits h3{font:32px/1.45 var(--serif);letter-spacing:.08em;margin-top:12px}
+.portraits rt{font-size:12px}
+@media(min-width:961px){
+  #people>.eyebrow,#people h2,.names{margin-left:52%}
+}
+@media(max-width:960px){
+  #people{text-align:center}
+  .names{margin:auto}
+  .portraits figure{flex-direction:column;align-items:center}
+  .portraits img{width:min(80%,320px);margin:20px auto 12px;border-bottom:1px solid var(--line)}
+  .portraits figcaption{min-height:265px;padding-bottom:32px}
+  .portraits p{text-align:left}
+}
 .game .wrap,#faq{display:grid;grid-template-columns:1fr 1.14fr;gap:7%;align-items:center}
 .game{
   background:radial-gradient(ellipse at 80% 20%,#5038479e,transparent 72%),#1c121a;
@@ -145,8 +167,8 @@ h2{font:clamp(28px,2.8vw,48px)/1.45 var(--serif);letter-spacing:.05em;margin:16p
   position:relative;cursor:zoom-in;border:1px solid #fbe9bd66;
 }
 .shots a:after{
-  content:'⤢';position:absolute;right:-8px;bottom:-8px;background:var(--ink);border:1px solid var(--gold);
-  width:34px;line-height:34px;text-align:center;font-size:22px;color:var(--gold);
+  content:'拡大 ＋';position:absolute;right:-8px;bottom:-8px;background:var(--ink);border:1px solid var(--gold);
+  width:70px;line-height:34px;text-align:center;font-size:13px;color:var(--gold);
 }
 .shots b{display:block;font:26px var(--serif);margin-bottom:16px;color:var(--gold)}
 .shot-nav{margin-top:34px;border-bottom:1px solid var(--line);gap:8px;justify-content:space-between}
@@ -196,7 +218,11 @@ blockquote{
 cite{display:block;color:#ffe197;font:14px/1.8 system-ui;letter-spacing:.1em;margin-bottom:5px}
 #compare{
   padding:95px 5%;
-  background:linear-gradient(#170e14bd,#160e17ed),url(assets/hero/kv-town.webp) center 55%/cover;
+  position:relative;isolation:isolate;background:#160e17;
+}
+#compare>img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;
+  z-index:-1;opacity:.25;mask-image:linear-gradient(black,transparent)
 }
 #compare p{font-size:18px;margin-bottom:30px}
 #faq{grid-template-columns:1fr 2fr;align-items:start}
@@ -291,14 +317,13 @@ footer{padding-block:40px;border-top:1px solid var(--line);color:var(--gold);fon
 @media(max-width:600px){
   .wrap{padding:62px 0}
   .wrap p,.preview{font-size:15px}
-  #about img{margin-top:35px}
   .shots figure{gap:6%}
   .shots b{font-size:21px;margin-bottom:10px}
   .shot-nav{gap:0}
-  .shot-nav button{font-size:clamp(11px,3vw,14px)}
+  .shot-nav button{font-size:14px;flex:1;min-height:48px}
   .shops button{height:clamp(170px,49vw,252px)}
   .shops button b{font-size:15px}
-  .hints{min-height:0}
+  .hints{min-height:150px}
   blockquote{font-size:16px;padding:14px}
   #faq{gap:0}
 }
@@ -346,3 +371,4 @@ footer{padding-block:40px;border-top:1px solid var(--line);color:var(--gold);fon
   #news,#news a{display:grid;gap:16px}
   #news a{font-size:15px;gap:6px}
 }
+@media(max-width:600px){.shot-nav button span{display:none}}

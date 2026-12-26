@@ -106,6 +106,7 @@
   <button hidden id="toggle" aria-controls="nav" aria-expanded="false">メニュー</button>
   <nav id="nav" aria-label="メイン">
     <a href="#about">世界観</a>
+    <a href="#people">登場人物</a>
     <a href="#front">水煙前線</a>
     <a href="#vs">水煙VS</a>
     <a href="#news">最新情報</a>
@@ -122,10 +123,10 @@
     </picture>
     <picture aria-hidden="true">
       <source media="(max-width: 679px), (max-width: 1100px) and (max-aspect-ratio: 1/1)" srcset="assets/hero/kv-town-tall.webp">
-      <img src="assets/hero/kv-town.webp" fetchpriority="low" alt="橙須の商店街を歩くはじめと街の人たち">
+      <img src="assets/hero/kv-town.webp" loading="lazy" fetchpriority="low" alt="橙須の商店街を歩くはじめと街の人たち">
     </picture>
     <picture aria-hidden="true">
-      <img src="assets/hero/tournament.webp" fetchpriority="low" alt="はじめ、なる、アダム、みんとが同じ舞台でシーシャを作る">
+      <img src="assets/hero/tournament.webp" loading="lazy" fetchpriority="low" alt="はじめ、なる、アダム、みんとが同じ舞台でシーシャを作る">
     </picture>
   </div>
   <div class="intro">
@@ -157,7 +158,32 @@
   「甘すぎないのを」と迷う初めての人。</p>
   <p>カウンター越しのひとことから、香りを選ぶ。<br>
   葉を混ぜ、炭を置き、最初のひと吸いを待つ。</p>
-  <img loading="lazy" src="assets/front/strip-ch1.webp" width="1220" height="304" alt="カフェの中で振り向くみんとと、入口に立つなる">
+</section>
+
+<section id="people" class="wrap" aria-labelledby="people-title">
+  <div class="eyebrow" lang="en">CHARACTERS</div>
+  <h2 id="people-title">tonari の人々</h2>
+  <div class="names" role="group" aria-label="紹介する人物を選ぶ" hidden></div>
+  <div class="portraits" aria-live="polite">
+    <figure>
+      <img src="assets/front/hajime.webp" alt="" width="880" height="880" loading="lazy">
+      <figcaption><small>見習い</small><h3><ruby>逢縁<rt>あぶち</rt></ruby> はじめ</h3>
+        <p>「tonariのはじめくん」と呼ばれるのが、ひそかな誇り。いいなと思った人の手つきや話し方が、いつの間にかうつっている。</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="assets/front/sumi.webp" alt="" width="880" height="880" loading="lazy">
+      <figcaption><small>店主</small><h3><ruby>炭吉<rt>すみよし</rt></ruby> <ruby>丈一郎<rt>じょういちろう</rt></ruby></h3>
+        <p>はじめの師匠、スミさん。かつてはシーシャの腕で名を馳せた。今は橙須の路地裏で、小さな店を切り盛りしている。</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="assets/front/tsumugi.webp" alt="" width="880" height="880" loading="lazy">
+      <figcaption><small>常連</small><h3><ruby>棘<rt>いばら</rt></ruby> つむぎ</h3>
+        <p>窓際の席で、ひびと焦げの入ったタブレットに絵を描く芸大生。言葉が出てこないときは、返事の代わりに絵を差し出す。</p>
+      </figcaption>
+    </figure>
+  </div>
 </section>
 
 <section id="front" class="game" aria-labelledby="front-title">
@@ -249,6 +275,7 @@
 </section>
 
 <section id="compare">
+  <img src="assets/hero/kv-town.webp" loading="lazy" alt="">
   <div class="eyebrow" lang="en">GAME SELECT</div>
   <h2>どっちから遊ぶ？</h2>
   <p>橙須の街で、見習いから大会の舞台へ。<br>それとも、今すぐライバルの店で腕試し？</p>

@@ -49,11 +49,27 @@ function picker(buttons, panels) {
   choose(0);
 }
 
+const names = document.querySelector('.names');
+const people = document.querySelectorAll('.portraits figure');
+const personButtons = ['はじめ', 'スミさん', 'つむぎ'].map(name => {
+  const button = document.createElement('button');
+  button.textContent = name;
+  names.append(button);
+  return button;
+});
+picker(personButtons, people);
+names.hidden = false;
+
 const figures = [...document.querySelectorAll('.shots figure')];
 const shotNav = document.querySelector('.shot-nav');
 const shotButtons = figures.map(figure => {
   const button = document.createElement('button');
-  button.textContent = figure.querySelector('b').textContent;
+  const label = figure.querySelector('b').textContent;
+  button.setAttribute('aria-label', label);
+  button.textContent = ['街', '常連', '葉', '炭', '大会'][figures.indexOf(figure)];
+  const verb = document.createElement('span');
+  verb.textContent = label.slice(button.textContent.length);
+  button.append(verb);
   shotNav.append(button);
   return button;
 });
