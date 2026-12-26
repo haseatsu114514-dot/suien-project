@@ -23,12 +23,24 @@ const scenes = document.querySelectorAll('.scenes picture');
 const places = ['tonari のカウンター', '橙須の商店街', 'SMOKE CROWN CUP'];
 const controls = document.querySelector('.controls');
 let index = 0;
+let requested = 0;
 controls.hidden = false;
 controls.querySelectorAll('button').forEach((button, i) => {
-  button.addEventListener('click', () => {
+  button.addEventListener('click', async () => {
+    requested = (requested + (i ? 1 : -1) + scenes.length) % scenes.length;
+    const next = requested;
+    if (next === index) return;
+    const image = scenes[next].querySelector('img');
+    image.loading = 'eager';
+    try {
+      await image.decode();
+    } catch {
+      return; // Keep the current illustration if the next one is unavailable.
+    }
+    if (next !== requested) return;
     scenes[index].classList.remove('current');
     scenes[index].setAttribute('aria-hidden', 'true');
-    index = (index + (i ? 1 : -1) + scenes.length) % scenes.length;
+    index = next;
     scenes[index].classList.add('current');
     scenes[index].removeAttribute('aria-hidden');
     controls.querySelector('output').value = String(index + 1).padStart(2, '0');
@@ -62,11 +74,11 @@ names.hidden = false;
 
 const figures = [...document.querySelectorAll('.shots figure')];
 const shotNav = document.querySelector('.shot-nav');
-const shotButtons = figures.map(figure => {
+const shotButtons = figures.map((figure, i) => {
   const button = document.createElement('button');
   const label = figure.querySelector('b').textContent;
   button.setAttribute('aria-label', label);
-  button.textContent = ['街', '常連', '葉', '炭', '大会'][figures.indexOf(figure)];
+  button.textContent = ['街', '常連', '葉', '炭', '大会'][i];
   const verb = document.createElement('span');
   verb.textContent = label.slice(button.textContent.length);
   button.append(verb);
