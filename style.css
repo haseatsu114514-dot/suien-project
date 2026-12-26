@@ -113,6 +113,7 @@ i{display:inline-block;height:1em;border-left:1px solid #e8d1af90;margin:0 14px;
 .controls{left:4.2%;gap:16px;color:#d4c7b6}
 .controls button{width:44px;height:44px;border:1px solid #eed8b98c;border-radius:50%;font:21px Arial;color:#fff2db}
 .controls button:hover{background:#ffffff25}
+.controls[aria-busy=true] button{cursor:progress;border-color:var(--gold);background:#f5ce8e33}
 .controls output{color:white}
 .controls span{width:88px;height:1px;background:linear-gradient(to right,var(--gold) var(--progress,33.33%),#ffffff50 0)}
 .place{right:4.2%;bottom:41px;gap:9px;font:14px var(--serif);color:#ffefd2;text-shadow:0 1px 4px #000;letter-spacing:.1em}
@@ -175,10 +176,10 @@ h2{font:clamp(28px,2.8vw,48px)/1.45 var(--serif);letter-spacing:.05em;margin:16p
 .shot-nav{margin-bottom:28px;border-bottom:1px solid var(--line);gap:8px;justify-content:space-between}
 .shot-nav button{font-size:14px;line-height:1.6;padding:14px 0;border-bottom:2px solid transparent}
 .shot-nav button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
-dialog{padding:0;overflow:visible;border:0;background:transparent}
+dialog{padding:0;top:46px;overflow:visible;border:0;background:transparent}
 dialog::backdrop{background:#100a13e8}
-dialog img{width:min(88vw,40.66dvh);height:auto}
-dialog button{position:absolute;top:-15px;right:-15px;background:var(--ink);line-height:44px;width:44px;border-radius:50%;border:1px solid var(--gold);font-size:26px}
+dialog img{width:min(88vw,38dvh);height:auto}
+dialog button{position:absolute;top:-46px;right:0;background:var(--ink);line-height:42px;padding-inline:14px;border:1px solid var(--gold);font-size:15px}
 html:has(dialog[open]){overflow:hidden}
 
 /* VS */
@@ -212,6 +213,9 @@ html:has(dialog[open]){overflow:hidden}
 .shops button:hover img,.shops button[aria-pressed=true] img{opacity:1}
 .shops button[aria-pressed=true]{border-color:#ffdd6a;color:#ffdd6a;transform:translateY(-10px)}
 .hints{margin-top:26px;min-height:138px}
+.boss-screen{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:48px;font-size:15px;border-bottom:1px solid var(--line)}
+.boss-screen span{font-size:22px;color:var(--accent)}
 blockquote{
   padding:18px 22px;font:17px/1.8 var(--serif);background:#190c2a9c;
   border-left:2px solid #ffc74f;

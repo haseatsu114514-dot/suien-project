@@ -29,6 +29,7 @@ controls.querySelectorAll('button').forEach((button, i) => {
   button.addEventListener('click', async () => {
     requested = (requested + (i ? 1 : -1) + scenes.length) % scenes.length;
     const next = requested;
+    controls.setAttribute('aria-busy', String(next !== index));
     if (next === index) return;
     const image = scenes[next].querySelector('img');
     image.loading = 'eager';
@@ -36,6 +37,8 @@ controls.querySelectorAll('button').forEach((button, i) => {
       await image.decode();
     } catch {
       return; // Keep the current illustration if the next one is unavailable.
+    } finally {
+      if (next === requested) controls.setAttribute('aria-busy', 'false');
     }
     if (next !== requested) return;
     scenes[index].classList.remove('current');
@@ -89,7 +92,8 @@ picker(shotButtons, figures);
 shotNav.hidden = false;
 document.querySelector('.shots').setAttribute('aria-live', 'polite');
 
-document.querySelector('.rivals h3').textContent = '店主を選んで、常連のひとことを読む';
+const heading = document.querySelector('.rivals h3');
+heading.textContent = heading.dataset.interactive;
 const shops = document.querySelector('.shops');
 const hints = document.createElement('div');
 hints.className = 'hints';
@@ -109,12 +113,12 @@ picker(shopButtons, [...hints.children]);
 const dialog = document.querySelector('dialog');
 const zoom = dialog.querySelector('img');
 if (dialog.showModal) {
-  document.querySelectorAll('.shots a').forEach(link => {
+  document.querySelectorAll('.shots a, .boss-screen').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       zoom.src = link.href;
-      zoom.alt = link.querySelector('img').alt;
+      zoom.alt = link.dataset.alt || link.querySelector('img').alt;
       dialog.showModal();
     });
   });

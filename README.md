@@ -33,3 +33,10 @@ Noto Serif CJK JP のサブセットを使用しています。ライセンス�
 pyftsubset /usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc --font-number=0 --text-file=index.html --flavor=woff --output-file=assets/mincho.woff
 pyftsubset /usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc --font-number=0 --text="水煙プロジェクト" --flavor=woff --output-file=assets/wordmark.woff
 ```
+
+## 追加した素材と検証記録
+
+- 人物画は上記 95225eba の promo/img/chara/{hajime,sumi,tsumugi}-graphic.webp。紹介文は data/characters.json に基づきます。
+- assets/vs/boss-select.jpg は公開版 水煙VS（63d81f8）で「TAP TO START」を押した直後の店主選択画面です。
+- 最新情報の参照先は [公式X](https://x.com/shisha_battle) です。
+- [比較と差分](GAP.md)・[検証結果](STATE.md)。review/ は比較用で、サイト表示時には読み込みません。
