@@ -299,8 +299,13 @@
 </section>
 </main>
 <dialog aria-label="ゲーム画面の拡大表示">
-  <form method="dialog"><button>閉じる ×</button></form>
-  <img alt="" width="700" height="1515">
+  <form method="dialog">
+    <button type="button" id="magnify" aria-controls="detail">さらに拡大 ＋</button>
+    <button>閉じる ×</button>
+  </form>
+  <div id="detail" tabindex="0" role="region" aria-label="ゲーム画面">
+    <img alt="" width="700" height="1515">
+  </div>
 </dialog>
 <script type="application/ld+json">
 {

@@ -113,6 +113,17 @@ picker(shopButtons, [...hints.children]);
 const dialog = document.querySelector('dialog');
 const zoom = dialog.querySelector('img');
 if (dialog.showModal) {
+  const detail = dialog.querySelector('#detail');
+  const magnify = dialog.querySelector('#magnify');
+  function setMagnification(enlarge) {
+    detail.classList.toggle('enlarged', enlarge);
+    magnify.textContent = enlarge ? '全体を表示' : 'さらに拡大 ＋';
+    detail.scrollTo(0, 0);
+  }
+  magnify.addEventListener('click', () => {
+    setMagnification(!detail.classList.contains('enlarged'));
+    detail.focus({ preventScroll: true });
+  });
   document.querySelectorAll('.shots a, .boss-screen').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -120,6 +131,7 @@ if (dialog.showModal) {
       zoom.src = link.href;
       zoom.alt = link.dataset.alt || link.querySelector('img').alt;
       dialog.showModal();
+      setMagnification(window.matchMedia('(orientation: landscape) and (max-height: 530px)').matches);
     });
   });
   dialog.addEventListener('click', event => {
