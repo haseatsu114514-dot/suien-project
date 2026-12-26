@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090f1a">
+  <meta name="theme-color" content="#180f12">
   <meta name="color-scheme" content="dark">
 
   <title>水煙プロジェクト公式サイト｜水煙前線 -EN:CODE-・水煙VS｜無料シーシャゲーム</title>
-  <meta name="description" content="シーシャ（水たばこ）作りを楽しめる無料ブラウザゲームの公式サイト。全5章のノベルゲーム『水煙前線 -EN:CODE-』と、ライバル店主と一台の出来を競う対戦ゲーム『水煙VS』を公開中。登録・インストール不要、スマートフォン対応。">
+  <meta name="description" content="シーシャ（水たばこ）作りを楽しめる無料ブラウザゲームの公式サイト。全5章のアドベンチャー＆シミュレーション『水煙前線 -EN:CODE-』と、ライバル店主と一台の出来を競う対戦ゲーム『水煙VS』を公開中。登録・インストール不要、スマートフォン対応。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://haseatsu114514-dot.github.io/suien-project/">
-  <link rel="preload" as="image" href="assets/bg_title.webp" type="image/webp" fetchpriority="high">
 
   <!-- Open Graph Protocol -->
   <meta property="og:type" content="website">
@@ -21,7 +20,7 @@
   <meta property="og:url" content="https://haseatsu114514-dot.github.io/suien-project/">
   <meta property="og:image" content="https://haseatsu114514-dot.github.io/suien-project/assets/front-og.jpg">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="シーシャを題材にしたノベルゲーム『水煙前線 -EN:CODE-』のキービジュアル">
+  <meta property="og:image:alt" content="橙須の商店街を歩くはじめと街の人たち">
   <meta property="og:image" content="https://haseatsu114514-dot.github.io/suien-project/assets/vs-og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="シーシャ作りの腕を競う対戦ゲーム『水煙VS』のキービジュアル">
@@ -43,10 +42,10 @@
     "alternateName": "水煙前線",
     "url": "https://haseatsu114514-dot.github.io/shisha-game/remake/",
     "image": "https://haseatsu114514-dot.github.io/suien-project/assets/front-og.jpg",
-    "description": "シーシャ屋街を舞台に、主人公の逢縁はじめがシーシャ店「トナリ」を継ぐところから始まる全5章の無料ブラウザノベルゲーム。フレーバー選び、穴あけ、炭の管理、蒸らし、吸い出しといったシーシャ作りの工程を遊びとして体験できる。個性的な登場人物との好感度イベントや、シーシャの腕を競う大会も収録。登録・インストール不要でスマートフォンに対応し、セーブデータはブラウザ内に保存される。",
+    "description": "橙須のシーシャ屋「tonari」で働き始めて3か月の見習い、逢縁はじめ。街の人と出会い、目の前のお客さんに一台を作り、大会に挑む全5章のシーシャ屋アドベンチャー＆シミュレーション。",
     "inLanguage": "ja",
     "genre": [
-      "ノベルゲーム",
+      "アドベンチャーゲーム",
       "シミュレーションゲーム"
     ],
     "applicationCategory": "GameApplication",
@@ -71,7 +70,7 @@
     "alternateName": "シーシャバーサス",
     "url": "https://haseatsu114514-dot.github.io/shisha-game/remake/versus.html",
     "image": "https://haseatsu114514-dot.github.io/suien-project/assets/vs-og.jpg",
-    "description": "シーシャ作りの腕を競う無料ブラウザ対戦ゲーム。ライバル店主のなる、あげは、アダム、みんとの4人と、ボスのチャコール博士に一台勝負を挑む。各店の審査員3〜4人の好みに合わせてフレーバーを選び、一台のシーシャを作って審査を受ける。審査員の好みは対戦前や一時停止中に確認できる。短時間で遊べる、水煙前線とは独立した作品。登録・インストール不要でスマートフォンに対応。",
+    "description": "常連3人のひとことから好みを読み、シーシャの味と吸い感でライバル店主と勝負。勝ち取ったフレーバーを次の店に持ち込める。4店に勝つと、店主4人が審査するチャコール博士戦に挑める。",
     "inLanguage": "ja",
     "genre": [
       "対戦ゲーム",
@@ -91,6 +90,7 @@
 
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/mincho.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/wordmark.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="site.js"></script>
 </head>
@@ -98,7 +98,7 @@
 <a class="skip" href="#main">本文へ移動</a>
 <header>
   <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="44" alt="">水煙プロジェクト</a>
-  <button id="toggle" aria-controls="nav" aria-expanded="false">メニュー</button>
+  <button hidden id="toggle" aria-controls="nav" aria-expanded="false">メニュー</button>
   <nav id="nav" aria-label="メイン">
     <a href="#about">プロジェクト概要</a>
     <a href="#front">水煙前線</a>
@@ -109,145 +109,154 @@
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="title">
-  <div class="scenes" aria-hidden="true">
-    <img class="current" src="assets/bg_title.webp" fetchpriority="high" alt="">
-    <img src="assets/street_night.webp" fetchpriority="low" alt="">
-    <img src="assets/interior.webp" fetchpriority="low" alt="">
+  <div class="scenes">
+    <picture class="current">
+      <source media="(max-width: 679px), (max-width: 1100px) and (max-aspect-ratio: 1/1)" srcset="assets/hero/kv-counter-tall.webp">
+      <img src="assets/hero/kv-counter.webp" fetchpriority="high" alt="シーシャを用意するはじめと、隣でボトルを磨くスミさん">
+    </picture>
+    <picture aria-hidden="true">
+      <source media="(max-width: 679px), (max-width: 1100px) and (max-aspect-ratio: 1/1)" srcset="assets/hero/kv-town-tall.webp">
+      <img src="assets/hero/kv-town.webp" fetchpriority="low" alt="橙須の商店街を歩くはじめと街の人たち">
+    </picture>
+    <picture aria-hidden="true">
+      <img src="assets/hero/tournament.webp" fetchpriority="low" alt="はじめ、なる、アダム、みんとが同じ舞台でシーシャを作る">
+    </picture>
   </div>
   <div class="intro">
     <h1 id="title"><span>水煙</span>プロジェクト</h1>
     <div class="roman" lang="en">SUIEN PROJECT</div>
-    <p>シーシャ作りを、物語と対戦で。</p>
+    <p>あの人に、どんな一台を作ろう。</p>
     <div class="actions">
-    <a class="play" href="https://haseatsu114514-dot.github.io/shisha-game/remake/"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 8Q10 4 2 6V25Q10 23 16 27Q22 23 30 25V6Q22 4 16 8V27M6 11Q9 10 12 12M6 16Q9 15 12 17M20 12Q23 10 26 11M20 17Q23 15 26 16"/></svg>水煙前線を遊ぶ</a>
-    <a class="play purple" href="https://haseatsu114514-dot.github.io/shisha-game/remake/versus.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M22 24L4 7L3 2L8 3L25 21M19 26L27 18M24 23L30 29M28 30L31 27M18 12L25 4L30 3L29 8L21 15M12 18L8 22L11 25L15 21M5 19L13 27M9 24L3 30M2 28L5 31"/></svg>水煙VSを遊ぶ</a>
-  </div>
+      <a class="play story" href="https://haseatsu114514-dot.github.io/shisha-game/remake/"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 8Q10 4 2 6V25Q10 23 16 27Q22 23 30 25V6Q22 4 16 8V27M6 11Q9 10 12 12M6 16Q9 15 12 17M20 12Q23 10 26 11M20 17Q23 15 26 16"/></svg><span><small>全5章の物語</small>水煙前線を遊ぶ</span></a>
+      <a class="play battle" href="https://haseatsu114514-dot.github.io/shisha-game/remake/versus.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M22 24L4 7L3 2L8 3L25 21M19 26L27 18M24 23L30 29M28 30L31 27M18 12L25 4L30 3L29 8L21 15M12 18L8 22L11 25L15 21M5 19L13 27M9 24L3 30M2 28L5 31"/></svg><span><small>店主と一台勝負</small>水煙VSを遊ぶ</span></a>
+    </div>
     <small>無料ブラウザゲーム<i></i>登録・インストール不要</small>
   </div>
-  <div class="controls" hidden>
-    <button aria-label="前の風景">←</button>
-    <output aria-label="風景番号">01</output><span></span>03
-    <button aria-label="次の風景">→</button>
+  <div class="controls" hidden role="group" aria-label="イラストを切り替える">
+    <button aria-label="前のイラスト">←</button>
+    <output>01</output><span></span>03
+    <button aria-label="次のイラスト">→</button>
   </div>
   <a class="scroll" href="#about" lang="en">SCROLL</a>
-</section>
-<section id="about" class="wrap">
-  <div><div class="eyebrow">ABOUT</div>
-  <h2>水煙プロジェクトとは</h2>
-  <p>どんな香りを選ぶか。どれくらい熱を加えるか。<br>目の前の人の好みを考えながら、自分なりの一台を仕上げる。</p>
-  <p>「水煙プロジェクト」は、シーシャ（水たばこ）作りの面白さを、物語と対戦というふたつの形で描く個人開発のゲームプロジェクトです。</p></div>
-  <img width="1920" height="1080" src="assets/street_night.webp" alt="夜のシーシャ屋街" loading="lazy">
-</section>
-<section id="front" class="game gold">
-  <div class="wrap">
-    <img width="1200" height="675" loading="lazy" src="assets/front-og.jpg" alt="水煙前線 キービジュアル">
-    <div>
-      <div class="eyebrow">01　STORY</div>
-      <h2>水煙前線 <small>-EN:CODE-</small></h2>
-      <p>シーシャ店「トナリ」を継いだ逢縁はじめ。常連の「いつもの一台」から、大会で審査員をうならせる「勝負の一台」まで。街の人々と交流し、シーシャ作りの腕を磨く全5章のノベルゲームです。</p>
-      <a class="play" href="https://haseatsu114514-dot.github.io/shisha-game/remake/"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 8Q10 4 2 6V25Q10 23 16 27Q22 23 30 25V6Q22 4 16 8V27M6 11Q9 10 12 12M6 16Q9 15 12 17M20 12Q23 10 26 11M20 17Q23 15 26 16"/></svg>水煙前線を無料で遊ぶ</a>
-      <details><summary>遊び方</summary><ul class="game-features">
-    <li>
-      <strong>物語を読み進める</strong>
-      <p>「トナリ」を継いだ逢縁はじめの視点で、シーシャ屋街の日々をたどります。店を訪れる常連や、ほかのシーシャ店で働く人たちとの出会いを通して、全5章の物語が展開します。</p>
-    </li>
-    <li>
-      <strong>シーシャを一台ずつ作る</strong>
-      <p>フレーバー選び、穴あけ、炭の管理、蒸らし、吸い出し。実際のシーシャ作りの工程をゲームの中で体験できます。温度や吸い感を調整して、お客さんの好みに合う仕上がりを目指しましょう。</p>
-    </li>
-    <li>
-      <strong>好感度イベントを楽しみ、大会に挑む</strong>
-      <p>登場人物との仲が深まると、好感度に応じたイベントが楽しめます。シーシャ作りの腕を競う大会では、審査員の好みを見極め、日々の店仕事で磨いた腕を試しましょう。</p>
-    </li>
-  </ul><img width="1280" height="720" src="assets/ch1-title.webp" alt="第1章 煙がつなぐ街" loading="lazy"></details>
-      <details><summary>シーシャ屋街の登場人物</summary><p>
-    主人公の<strong>逢縁はじめ</strong>を中心に、「トナリ」の常連の少年・<strong>ましろ</strong>、<strong>つむぎ</strong>、<strong>りお</strong>など、個性豊かな面々が物語を彩ります。
-  </p>
-  <ul class="character-list">
-    <li><strong>みんと</strong> ― シーシャ店「ぺぱーみんと」の店主。</li>
-    <li><strong>なる</strong> ― シーシャ店「KEMURIYA」の店主。</li>
-    <li><strong>あげは</strong> ― シーシャ店「MELTY PUFF」の店主。</li>
-    <li><strong>アダム</strong> ― シーシャ店「EDEN」のスタッフ。</li>
-    <li><strong>王煙楼（おうえんろう）</strong> ― マスターフーカー。</li>
-  </ul></details>
-      <details><summary>ゲーム仕様</summary><dl class="spec-list">
-    <div>
-      <dt>ジャンル</dt>
-      <dd>シーシャ作りを楽しめるブラウザノベルゲーム</dd>
-    </div>
-    <div>
-      <dt>ストーリー</dt>
-      <dd>全5章</dd>
-    </div>
-    <div>
-      <dt>プレイ料金</dt>
-      <dd>無料</dd>
-    </div>
-    <div>
-      <dt>会員登録</dt>
-      <dd>不要</dd>
-    </div>
-    <div>
-      <dt>インストール</dt>
-      <dd>不要</dd>
-    </div>
-    <div>
-      <dt>対応端末</dt>
-      <dd>パソコン・スマートフォン</dd>
-    </div>
-    <div>
-      <dt>セーブデータ</dt>
-      <dd>プレイしているブラウザ内に保存</dd>
-    </div>
-  </dl></details>
-    </div>
+  <div class="place" aria-live="polite">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    <span>tonari のカウンター</span>
   </div>
 </section>
-<section id="vs" class="game purple">
-  <div class="wrap">
-    <img width="1200" height="630" loading="lazy" src="assets/vs-og.jpg" alt="水煙VS キービジュアル">
-    <div>
-      <div class="eyebrow">02　BATTLE</div>
-      <h2>水煙VS <small>シーシャバーサス</small></h2>
-      <p>ひとりの好みにとことん寄せるか、みんなに喜ばれる味を狙うか。審査員の顔ぶれを見てフレーバーを選び、ライバル店主に挑む短時間の対戦ゲーム。物語を知らなくてもすぐに遊べます。</p>
-      <a class="play" href="https://haseatsu114514-dot.github.io/shisha-game/remake/versus.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M22 24L4 7L3 2L8 3L25 21M19 26L27 18M24 23L30 29M28 30L31 27M18 12L25 4L30 3L29 8L21 15M12 18L8 22L11 25L15 21M5 19L13 27M9 24L3 30M2 28L5 31"/></svg>水煙VSを無料で遊ぶ</a>
-      <details><summary>遊び方</summary><ul>
-    <li><strong>ライバル店主4人＋ボスと一台勝負。</strong>なる、あげは、アダム、みんと、そしてボスのチャコール博士（SMOKE LAB）に、シーシャ作りの腕で挑みます。</li>
-    <li><strong>審査員の好みに合わせて一台を作ろう。</strong>各店の審査員は3〜4人。それぞれの好みをもとにフレーバーを選び、シーシャを仕上げて審査を受けます。</li>
-    <li><strong>好みは対戦前にも、対戦中にも確認できます。</strong>対戦前に審査員の好みをチェック。作っている途中で迷ったら、一時停止（ポーズ）して見直せます。</li>
-  </ul></details>
 
-      <details><summary>ゲーム仕様</summary><ul class="spec-list">
-    <li>プレイ料金：無料</li>
-    <li>登録・インストール不要</li>
-    <li>スマートフォン対応</li>
-    <li>短時間プレイ対応（1戦ごとに遊べる対戦形式）</li>
-  </ul></details>
+<section id="about" class="wrap">
+  <div class="eyebrow" lang="en">ABOUT</div>
+  <h2>水煙プロジェクトとは</h2>
+  <p>「いつもの」と笑う常連さん。<br>
+  好きな味をうまく言えない、初めてのお客さん。</p>
+  <p>カウンター越しの会話から、今日のシーシャ（水たばこ）を考える。<br>
+  そんな店でのひとときを、ふたつのブラウザゲームにしました。</p>
+  <img loading="lazy" src="assets/front/strip-ch1.webp" width="1220" height="304" alt="カフェの中で振り向くみんとと、入口に立つなる">
+</section>
+
+<section id="front" class="game" aria-labelledby="front-title">
+  <div class="wrap">
+    <div class="copy">
+      <div class="eyebrow" lang="en">01　STORY &amp; SIMULATION</div>
+      <h2 id="front-title"><img src="assets/front/logo.webp" width="1538" height="512" alt="水煙前線 -EN:CODE-" loading="lazy"></h2>
+      <h3>「はじめ。大会出ろ」</h3>
+      <p><ruby>橙須<rt>とうす</rt></ruby>の路地裏にあるシーシャ屋「tonari」。働き始めて3か月の見習い、<ruby>逢縁<rt>あぶち</rt></ruby>はじめに、店主のスミさんが切り出した。初めての大会まで、あと2週間。</p>
+      <p>いつか自分の店を持ちたい。そんなはじめの一日を、どう過ごす？　常連のつむぎと話したり、ライバルの店に通ったり。街で覚えた手つきが、少しずつ自分のものになっていく。</p>
+      <a class="play story" href="https://haseatsu114514-dot.github.io/shisha-game/remake/"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 8Q10 4 2 6V25Q10 23 16 27Q22 23 30 25V6Q22 4 16 8V27M6 11Q9 10 12 12M6 16Q9 15 12 17M20 12Q23 10 26 11M20 17Q23 15 26 16"/></svg><span>水煙前線を無料で遊ぶ</span></a>
+      <a class="more" href="https://haseatsu114514-dot.github.io/shisha-game/promo/#character">水煙前線の公式サイトで登場人物を見る <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="preview">
+      <div class="shots" role="group" aria-label="水煙前線のゲーム画面">
+        <figure>
+          <a href="assets/front/city-day.webp" aria-label="「街を歩く」の画面を拡大"><img src="assets/front/city-day.webp" width="700" height="1515" alt="昼の橙須で行き先を選ぶ地図" loading="lazy"></a>
+          <figcaption><b>街を歩く</b>昼は仕入れ、夜は店で練習。気になる人に会いに行くのも、映画を観に寄り道するのも自由。</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/front/smoke-window.webp" aria-label="「常連と話す」の画面を拡大"><img src="assets/front/smoke-window.webp" width="700" height="1515" alt="tonariの窓際で煙を眺めるつむぎ" loading="lazy"></a>
+          <figcaption><b>常連と話す</b>窓際の席には、今日もつむぎがいる。何度も顔を合わせるうちに、カウンター越しの会話が変わっていく。</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/front/loose-leaves.webp" aria-label="「葉を選ぶ」の画面を拡大"><img src="assets/front/loose-leaves.webp" width="700" height="1515" alt="フレーバーと配合を決める画面" loading="lazy"></a>
+          <figcaption><b>葉を選ぶ</b>使える葉は合わせて12g。最初に感じてほしい香りと、あとに残したい香りを考えて配合を決める。</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/front/heat-control.webp" aria-label="「炭を扱う」の画面を拡大"><img src="assets/front/heat-control.webp" width="700" height="1515" alt="はじめがトングを持って炭を焼く画面" loading="lazy"></a>
+          <figcaption><b>炭を扱う</b>穴をあけ、炭を置き、蒸らして吸い出す。同じ配合でも、熱のかけ方で一台の仕上がりが変わる。</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/front/first-contest.webp" aria-label="「大会に挑む」の画面を拡大"><img src="assets/front/first-contest.webp" width="700" height="1515" alt="地元大会に出場するはじめ、なる、アダム、みんと" loading="lazy"></a>
+          <figcaption><b>大会に挑む</b>地元大会のお題はレモン。いつもは店で手の内を教えてくれるなるも、今日は同じ舞台に立つライバルだ。</figcaption>
+        </figure>
+      </div>
+      <div class="shot-nav" role="group" aria-label="見る場面を選ぶ" hidden></div>
     </div>
   </div>
 </section>
-<section id="compare">
-  <div class="eyebrow">GAME SELECT</div>
-  <h2>どっちから遊ぶ？</h2>
-  <p>じっくり物語を読むなら『水煙前線』。<br>一台勝負に挑むなら『水煙VS』。</p>
-  <div class="actions">
-    <a class="play" href="https://haseatsu114514-dot.github.io/shisha-game/remake/"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 8Q10 4 2 6V25Q10 23 16 27Q22 23 30 25V6Q22 4 16 8V27M6 11Q9 10 12 12M6 16Q9 15 12 17M20 12Q23 10 26 11M20 17Q23 15 26 16"/></svg>水煙前線を遊ぶ</a>
-    <a class="play purple" href="https://haseatsu114514-dot.github.io/shisha-game/remake/versus.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M22 24L4 7L3 2L8 3L25 21M19 26L27 18M24 23L30 29M28 30L31 27M18 12L25 4L30 3L29 8L21 15M12 18L8 22L11 25L15 21M5 19L13 27M9 24L3 30M2 28L5 31"/></svg>水煙VSを遊ぶ</a>
+
+<section id="vs" class="game battle" aria-labelledby="vs-title">
+  <div class="wrap">
+    <div class="copy">
+      <div class="eyebrow" lang="en">02　SHISHA BATTLE</div>
+      <h2 id="vs-title"><img src="assets/vs/logo.svg" width="620" height="339" alt="水煙VS（シーシャバーサス）" loading="lazy"></h2>
+      <h3>常連3人、誰の票を狙う？</h3>
+      <p>ライバル店主とシーシャの腕を競う一台勝負。審査をするのは、その店に通う3人の常連だ。ひとことに隠れた好物を読み取って、香りと吸い感で一票を取りにいこう。</p>
+      <p>勝った店でもらったフレーバーが、次の店の常連の大好物かも。4店を制したら、最後はチャコール博士と一台勝負。今度は店主4人が審査員だ。</p>
+      <a class="play battle" href="https://haseatsu114514-dot.github.io/shisha-game/remake/versus.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M22 24L4 7L3 2L8 3L25 21M19 26L27 18M24 23L30 29M28 30L31 27M18 12L25 4L30 3L29 8L21 15M12 18L8 22L11 25L15 21M5 19L13 27M9 24L3 30M2 28L5 31"/></svg><span>水煙VSを無料で遊ぶ</span></a>
+    </div>
+    <div class="rivals">
+      <h3>ライバルと店の常連たち</h3>
+      <div class="shops">
+        <div class="shop">
+          <img src="assets/vs/naru.webp" width="560" height="840" alt="" loading="lazy">
+          <b>なる</b>
+          <blockquote><cite>KEMURIYA の常連</cite>「バレンタインの売り場も、最前列に並ぶよ。……自分用に」</blockquote>
+        </div>
+        <div class="shop">
+          <img src="assets/vs/ageha.webp" width="560" height="840" alt="" loading="lazy">
+          <b>あげは</b>
+          <blockquote><cite>MELTY PUFF の常連</cite>「コンビニのアイス、五分悩んで、結局いつもの白いやつ」</blockquote>
+        </div>
+        <div class="shop">
+          <img src="assets/vs/adam.webp" width="560" height="840" alt="" loading="lazy">
+          <b>アダム</b>
+          <blockquote><cite>EDEN の常連</cite>「質問です。花屋さんの前って、つい足が止まりませんか？」</blockquote>
+        </div>
+        <div class="shop">
+          <img src="assets/vs/minto.webp" width="560" height="840" alt="" loading="lazy">
+          <b>みんと</b>
+          <blockquote><cite>PEPPERMINT の常連</cite>「唐揚げに、勝手にしぼる派です。……ごめんなさい」</blockquote>
+        </div>
+      </div>
+    </div>
   </div>
+</section>
+
+<section id="compare">
+  <div class="eyebrow" lang="en">GAME SELECT</div>
+  <h2>どっちから遊ぶ？</h2>
+  <p>橙須の街で、見習いから大会の舞台へ。<br>それとも、今すぐライバルの店で腕試し？</p>
+  <div class="actions">
+      <a class="play story" href="https://haseatsu114514-dot.github.io/shisha-game/remake/"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 8Q10 4 2 6V25Q10 23 16 27Q22 23 30 25V6Q22 4 16 8V27M6 11Q9 10 12 12M6 16Q9 15 12 17M20 12Q23 10 26 11M20 17Q23 15 26 16"/></svg><span><small>全5章の物語</small>水煙前線を遊ぶ</span></a>
+      <a class="play battle" href="https://haseatsu114514-dot.github.io/shisha-game/remake/versus.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M22 24L4 7L3 2L8 3L25 21M19 26L27 18M24 23L30 29M28 30L31 27M18 12L25 4L30 3L29 8L21 15M12 18L8 22L11 25L15 21M5 19L13 27M9 24L3 30M2 28L5 31"/></svg><span><small>店主と一台勝負</small>水煙VSを遊ぶ</span></a>
+    </div>
   <small>どちらもプレイ無料・スマートフォン対応</small>
 </section>
 <section class="wrap" id="faq">
-  <div><div class="eyebrow">FAQ</div><h2>よくある質問</h2></div>
+  <div><div class="eyebrow" lang="en">FAQ</div><h2>よくある質問</h2></div>
   <div>
-    <details><summary>無料ですか？</summary><p>はい、『水煙前線 -EN:CODE-』と『水煙VS』はどちらも無料のブラウザゲームです。『水煙前線 -EN:CODE-』は全5章を通して無料で遊べます。</p></details>
-    <details><summary>登録は要りますか？</summary><p>どちらの作品も会員登録は不要です。アプリのインストールも必要なく、ゲームのページをブラウザで開くだけで遊べます。</p></details>
-    <details><summary>スマホで遊べますか？</summary><p>はい、『水煙前線 -EN:CODE-』と『水煙VS』はどちらもスマートフォンに対応しています。遊びたい作品のリンクをタップして、スマホのブラウザからお楽しみください。</p></details>
-    <details><summary>セーブはできますか？</summary><p>『水煙前線 -EN:CODE-』では、ゲームの進行状況をブラウザ内に保存できます。続きから遊ぶときは、セーブしたときと同じ端末・ブラウザをお使いください。ブラウザのサイトデータを削除すると、セーブデータも失われる場合があります。</p></details>
-    <details><summary>水煙VSと水煙前線の違いは何ですか？</summary><p>『水煙前線 -EN:CODE-』は、逢縁はじめがシーシャ店「トナリ」を継ぐところから始まる、全5章の長編ノベルゲームです。『水煙VS』（シーシャバーサス）は、ライバル店主4人やチャコール博士とシーシャ作りの腕を競う、短時間で一台勝負を楽しめる対戦ゲームです。それぞれ独立した作品なので、どちらからでも遊べます。</p></details>
-    <details><summary>シーシャを知らなくても遊べますか？</summary><p>はい、シーシャ（水たばこ）の予備知識がなくても遊べます。『水煙前線 -EN:CODE-』では、フレーバー選びから穴あけ、炭の管理、蒸らし、吸い出しまでの工程をゲームの中で体験できます。『水煙VS』では、対戦前だけでなく、シーシャを作っている途中でも一時停止して審査員の好みを確認できます。</p></details>
+    <details><summary>無料ですか？</summary><p>はい。『水煙前線 -EN:CODE-』は全5章を通して、『水煙VS』はチャコール博士との勝負まで無料で遊べます。</p></details>
+    <details><summary>登録は要りますか？</summary><p>会員登録もアプリのインストールも不要です。ブラウザで遊びたい作品のページを開いてください。</p></details>
+    <details><summary>スマホで遊べますか？</summary><p>はい。どちらもスマートフォンとPCのブラウザに対応しています。『水煙前線 -EN:CODE-』は縦画面専用です。スマートフォンは縦持ちで、PCでは縦長のウィンドウでお楽しみください。</p></details>
+    <details><summary>セーブはできますか？</summary><p>『水煙前線 -EN:CODE-』はブラウザ内に自動保存されます。タイトルの「DATA」から引き継ぎやバックアップもできます。『水煙VS』も対戦の進行をブラウザ内に記録しますが、一台を作っている途中の工程は保存されません。サイトデータを削除すると記録は消えます。</p></details>
+    <details><summary>水煙VSと水煙前線の違いは何ですか？</summary><p>『水煙前線 -EN:CODE-』は、tonariの見習い・逢縁はじめとして街の人と出会い、大会に挑む全5章のアドベンチャー＆シミュレーションです。『水煙VS』は常連の好みを読み、ライバル店主と一台の出来を競う対戦ゲームです。物語を知らなくても、すぐに対戦を楽しめます。</p></details>
+    <details><summary>シーシャを知らなくても遊べますか？</summary><p>はい。『水煙前線 -EN:CODE-』では、フレーバー選びから炭の管理までシーシャ作りの工程を体験できます。『水煙VS』では、常連の好きな食べ物や普段の習慣がフレーバー選びのヒントになります。</p></details>
   </div>
 </section>
 </main>
+<dialog aria-label="ゲーム画面の拡大表示">
+  <form method="dialog"><button aria-label="閉じる">×</button></form>
+  <img alt="" width="700" height="1515">
+</dialog>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -261,7 +270,7 @@
       "name": "無料ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい、『水煙前線 -EN:CODE-』と『水煙VS』はどちらも無料のブラウザゲームです。『水煙前線 -EN:CODE-』は全5章を通して無料で遊べます。"
+        "text": "はい。『水煙前線 -EN:CODE-』は全5章を通して、『水煙VS』はチャコール博士との勝負まで無料で遊べます。"
       }
     },
     {
@@ -269,7 +278,7 @@
       "name": "登録は要りますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "どちらの作品も会員登録は不要です。アプリのインストールも必要なく、ゲームのページをブラウザで開くだけで遊べます。"
+        "text": "会員登録もアプリのインストールも不要です。ブラウザで遊びたい作品のページを開いてください。"
       }
     },
     {
@@ -277,7 +286,7 @@
       "name": "スマホで遊べますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい、『水煙前線 -EN:CODE-』と『水煙VS』はどちらもスマートフォンに対応しています。遊びたい作品のリンクをタップして、スマホのブラウザからお楽しみください。"
+        "text": "はい。どちらもスマートフォンとPCのブラウザに対応しています。『水煙前線 -EN:CODE-』は縦画面専用です。スマートフォンは縦持ちで、PCでは縦長のウィンドウでお楽しみください。"
       }
     },
     {
@@ -285,7 +294,7 @@
       "name": "セーブはできますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "『水煙前線 -EN:CODE-』では、ゲームの進行状況をブラウザ内に保存できます。続きから遊ぶときは、セーブしたときと同じ端末・ブラウザをお使いください。ブラウザのサイトデータを削除すると、セーブデータも失われる場合があります。"
+        "text": "『水煙前線 -EN:CODE-』はブラウザ内に自動保存されます。タイトルの「DATA」から引き継ぎやバックアップもできます。『水煙VS』も対戦の進行をブラウザ内に記録しますが、一台を作っている途中の工程は保存されません。サイトデータを削除すると記録は消えます。"
       }
     },
     {
@@ -293,7 +302,7 @@
       "name": "水煙VSと水煙前線の違いは何ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "『水煙前線 -EN:CODE-』は、逢縁はじめがシーシャ店「トナリ」を継ぐところから始まる、全5章の長編ノベルゲームです。『水煙VS』（シーシャバーサス）は、ライバル店主4人やチャコール博士とシーシャ作りの腕を競う、短時間で一台勝負を楽しめる対戦ゲームです。それぞれ独立した作品なので、どちらからでも遊べます。"
+        "text": "『水煙前線 -EN:CODE-』は、tonariの見習い・逢縁はじめとして街の人と出会い、大会に挑む全5章のアドベンチャー＆シミュレーションです。『水煙VS』は常連の好みを読み、ライバル店主と一台の出来を競う対戦ゲームです。物語を知らなくても、すぐに対戦を楽しめます。"
       }
     },
     {
@@ -301,12 +310,12 @@
       "name": "シーシャを知らなくても遊べますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい、シーシャ（水たばこ）の予備知識がなくても遊べます。『水煙前線 -EN:CODE-』では、フレーバー選びから穴あけ、炭の管理、蒸らし、吸い出しまでの工程をゲームの中で体験できます。『水煙VS』では、対戦前だけでなく、シーシャを作っている途中でも一時停止して審査員の好みを確認できます。"
+        "text": "はい。『水煙前線 -EN:CODE-』では、フレーバー選びから炭の管理までシーシャ作りの工程を体験できます。『水煙VS』では、常連の好きな食べ物や普段の習慣がフレーバー選びのヒントになります。"
       }
     }
   ]
 }
 </script>
-<footer><a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="44" alt="">水煙プロジェクト</a><small>© 水煙プロジェクト</small><a href="#top">PAGE TOP ↑</a></footer>
+<footer><a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="44" alt="">水煙プロジェクト</a><small>© 水煙プロジェクト（個人開発）</small><a href="#top">PAGE TOP ↑</a></footer>
 </body>
 </html>
